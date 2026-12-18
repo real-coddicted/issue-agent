@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "baseBranch": "main",
+  "branchPattern": "bot/issue-{n}/{slug}",
+  "commitTemplate": "#{n}: {title}",
+  "attribution": {
+    "commit": "Automated-By: issue-agent",
+    "pr": "Opened by issue-agent after plan approval."
+  },
+  "checks": [
+    { "name": "tests", "cmd": "./gradlew test", "cwd": "." }
+  ]
+}

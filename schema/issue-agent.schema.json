@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "issue-agent config (version 2)",
+  "type": "object",
+  "required": ["version", "checks"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 2 },
+    "gitea": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Null or missing values are taken from `git remote get-url origin`.",
+      "properties": {
+        "baseUrl": { "type": ["string", "null"], "format": "uri" },
+        "org": { "type": ["string", "null"] },
+        "repo": { "type": ["string", "null"] }
+      }
+    },
+    "assignee": { "type": ["string", "null"], "description": "Last-resort assignee. Prefer ISSUE_AGENT_ASSIGNEE in settings.local.json." },
+    "baseBranch": { "type": "string", "default": "develop" },
+    "branchPattern": { "type": "string", "default": "{user}/issue-{n}/{slug}", "description": "Placeholders: {user} {n} {slug}." },
+    "commitTemplate": { "type": "string", "default": "Issue#{n} - {title}" },
+    "attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "commit": { "type": "string", "default": "none", "description": "\"none\" or a trailer appended to commit messages." },
+        "pr": { "type": "string", "default": "none", "description": "\"none\" or a line appended to PR bodies." }
+      }
+    },
+    "batch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "size": { "type": "integer", "minimum": 1, "default": 5 } }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "team": { "type": "string", "default": "owners", "description": "Org team whose members may approve. Matched ignoring case." },
+        "commentKeyword": { "type": "string", "default": "/approved" },
+        "reanalysisKeyword": { "type": "string", "default": "/reanalyse" }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "automate": { "type": "string", "default": "ai/automate" },
+        "planPosted": { "type": "string", "default": "ai/plan-posted" },
+        "approved": { "type": "string", "default": "ai/approved" },
+        "inProgress": { "type": "string", "default": "ai/in-progress" },
+        "prRaised": { "type": "string", "default": "ai/pr-raised" },
+        "failed": { "type": "string", "default": "ai/implementation-failed" }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "description": "Run in order before a PR is raised.",
+      "items": {
+        "type": "object",
+        "required": ["name", "cmd"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "cmd": { "type": "string" },
+          "cwd": { "type": "string", "default": "." }
+        }
+      }
+    }
+  }
+}

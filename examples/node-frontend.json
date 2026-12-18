@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "baseBranch": "develop",
+  "branchPattern": "{user}/issue-{n}/{slug}",
+  "commitTemplate": "Issue#{n} - {title}",
+  "attribution": { "commit": "none", "pr": "none" },
+  "batch": { "size": 5 },
+  "approval": {
+    "team": "owners",
+    "commentKeyword": "/approved",
+    "reanalysisKeyword": "/reanalyse"
+  },
+  "checks": [
+    { "name": "type check", "cmd": "npx tsc -b", "cwd": "frontend" },
+    { "name": "lint", "cmd": "npm run lint", "cwd": "frontend" },
+    { "name": "tests", "cmd": "npm test", "cwd": "frontend" },
+    { "name": "build", "cmd": "npm run build", "cwd": "frontend" }
+  ]
+}

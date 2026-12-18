@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "baseBranch": "main",
+  "branchPattern": "bot/issue-{n}/{slug}",
+  "commitTemplate": "#{n}: {title}",
+  "attribution": {
+    "commit": "Co-Authored-By: Claude <noreply@anthropic.com>",
+    "pr": "Generated with [Claude Code](https://claude.com/claude-code)"
+  },
+  "checks": [
+    { "name": "tests", "cmd": "./gradlew test", "cwd": "." }
+  ]
+}

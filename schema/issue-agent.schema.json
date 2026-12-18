@@ -19,7 +19,7 @@
     },
     "assignee": { "type": ["string", "null"], "description": "Last-resort assignee. Prefer ISSUE_AGENT_ASSIGNEE in settings.local.json." },
     "baseBranch": { "type": "string", "default": "develop" },
-    "branchPattern": { "type": "string", "default": "claude/issue-{n}/{slug}", "description": "Placeholders: {user} {n} {slug}." },
+    "branchPattern": { "type": "string", "default": "{user}/issue-{n}/{slug}", "description": "Placeholders: {user} {n} {slug}." },
     "commitTemplate": { "type": "string", "default": "Issue#{n} - {title}" },
     "attribution": {
       "type": "object",

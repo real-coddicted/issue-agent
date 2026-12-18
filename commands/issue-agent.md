@@ -109,7 +109,7 @@ If you cannot plan without more information, post this and stop on this issue:
 
 ```
 <!-- ai-automation type="clarification" -->
-## Questions from Claude Automation
+## Questions from issue-agent
 
 {numbered, specific, blocking questions}
 
@@ -244,7 +244,7 @@ Print a table: `| Issue | Title | Action Taken |` with actions such as Plan post
   "gitea": { "baseUrl": null, "org": null, "repo": null },
   "assignee": null,
   "baseBranch": "develop",
-  "branchPattern": "claude/issue-{n}/{slug}",
+  "branchPattern": "{user}/issue-{n}/{slug}",
   "commitTemplate": "Issue#{n} - {title}",
   "attribution": { "commit": "none", "pr": "none" },
   "batch": { "size": 5 },

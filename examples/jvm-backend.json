@@ -4,8 +4,8 @@
   "branchPattern": "bot/issue-{n}/{slug}",
   "commitTemplate": "#{n}: {title}",
   "attribution": {
-    "commit": "Co-Authored-By: Claude <noreply@anthropic.com>",
-    "pr": "Generated with [Claude Code](https://claude.com/claude-code)"
+    "commit": "Automated-By: issue-agent",
+    "pr": "Opened by issue-agent after plan approval."
   },
   "checks": [
     { "name": "tests", "cmd": "./gradlew test", "cwd": "." }
